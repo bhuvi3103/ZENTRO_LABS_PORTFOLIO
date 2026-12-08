@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official Zentro Labs Volcanic Ash Palette */
+  --color-volcanic-orange: #FB5607;
+  --color-electric-violet: #8338EC;
+  --color-ash-dark: #212529;
+  --color-ash-light: #E9ECEF;
+
+  /* Strictly derived tonal steps within #212529 and #E9ECEF */
+  --color-ash-dark-surface: #282D32;
+  --color-ash-dark-border: rgba(233, 236, 239, 0.14);
+  --color-ash-light-surface: #F4F6F8;
+  --color-ash-light-border: rgba(33, 37, 41, 0.14);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #212529;
+    color: #E9ECEF;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Subtle architectural grid overlay strictly using palette alpha */
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(233, 236, 239, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 236, 239, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-editorial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(33, 37, 41, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 37, 41, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Clean focus-visible outline using brand orange */
+:focus-visible {
+  outline: 2px solid #FB5607;
+  outline-offset: 3px;
+}
